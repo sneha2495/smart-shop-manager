@@ -165,7 +165,14 @@ export async function POST(request: NextRequest) {
         );
 
       if (error) {
-        throw new Error("Customer registration failed.");
+        console.error("Supabase customer registration error:", {
+    code: error.code,
+    message: error.message,
+    details: error.details,
+    hint: error.hint,
+  });
+
+  throw new Error("Customer registration failed.");
       }
 
       await sendTelegramMessage(
